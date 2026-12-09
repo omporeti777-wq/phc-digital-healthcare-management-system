@@ -1,0 +1,41 @@
+spring:
+  config:
+    # Loads backend/.env when the app is started from the backend folder.
+    import: optional:file:.env[.properties]
+  application:
+    name: phc-api
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:phc_healthcare}?sslMode=${DB_SSL_MODE:REQUIRED}&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # Convenient while developing the course project. Switch to validate before final deployment.
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  security:
+    # Change this to a long random value in the deployment environment (at least 32 bytes).
+    jwt-secret: ${JWT_SECRET:replace-this-development-key-with-a-long-private-key-12345}
+    jwt-expiration-hours: ${JWT_EXPIRATION_HOURS:24}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

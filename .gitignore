@@ -1,0 +1,19 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend
+backend/target/
+backend/.mvn/
+
+# Local configuration and IDE files
+.env
+**/.env
+!.env.example
+!**/.env.example
+startup-error.txt
+*.log
+.idea/
+.vscode/
+*.iml
+
